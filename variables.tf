@@ -7,6 +7,10 @@ Required:
     - name
 Optional:
     - status
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,11 @@ EOT
     key_management_service_arn = string
     name                       = string
     status                     = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

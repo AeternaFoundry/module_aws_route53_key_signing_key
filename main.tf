@@ -5,5 +5,14 @@ resource "aws_route53_key_signing_key" "route53_key_signing_keys" {
   key_management_service_arn = each.value.key_management_service_arn
   name                       = each.value.name
   status                     = each.value.status
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
